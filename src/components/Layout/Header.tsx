@@ -9,6 +9,7 @@ const navItems = [
   { label: '试驾预约', path: '/test-drive' },
   { label: '金融方案', path: '/finance' },
   { label: '售后服务', path: '/service' },
+  { label: '我的预约', path: '/bookings' },
 ];
 
 export default function Header() {

@@ -8,6 +8,7 @@ import Models from '@/pages/Models';
 import TestDrive from '@/pages/TestDrive';
 import Finance from '@/pages/Finance';
 import Service from '@/pages/Service';
+import Bookings from '@/pages/Bookings';
 import { useAppStore } from '@/store/useAppStore';
 
 function AppContent() {
@@ -31,6 +32,7 @@ function AppContent() {
           <Route path="/test-drive" element={<TestDrive />} />
           <Route path="/finance" element={<Finance />} />
           <Route path="/service" element={<Service />} />
+          <Route path="/bookings" element={<Bookings />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

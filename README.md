@@ -1,57 +1,83 @@
-# React + TypeScript + Vite
+# 星辰汽车集团官网
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+汽车经销商集团官网底座，为多城市门店提供统一品牌形象与差异化内容。
 
-Currently, two official plugins are available:
+## 功能特性
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 多门店差异化运营
+- 统一车型、试驾、金融、售后四大入口
+- 首屏主推车型、促销活动、联系电话按门店独立配置
+- 门店选择器支持城市分组，切换后实时刷新本地化内容
+- 当前已配置 4 家门店：上海浦东旗舰店、北京朝阳旗舰中心、广州天河体验店、深圳南山中心
 
-## Expanding the ESLint configuration
+### 活动有效期管理
+- 促销活动配置开始/结束日期
+- 首页自动过滤过期/未启用活动
+- 即将到期活动自动标记"即将结束"提示
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 总部预览模式
+- 访问 `/?preview=1` 进入预览模式
+- 顶部黄色标识条展示当前预览门店
+- 可快速切换预览任意门店，不影响用户真实选择
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+### 预约链路
+- **试驾预约**：姓名、手机号、意向车型、预约时间，关联当前门店
+- **售后预约**：车主姓名、手机号、服务项目、到店时间
+- 表单验证（手机号格式校验、必填校验）
+- 预约记录本地持久化，支持查看历史预约
+
+## 技术栈
+
+- **框架**：React 18 + TypeScript 5
+- **构建工具**：Vite 6
+- **样式**：Tailwind CSS 3
+- **路由**：React Router DOM 7
+- **状态管理**：Zustand 5（含 localStorage 持久化）
+- **图标**：Lucide React
+
+## 快速开始
+
+```bash
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+
+# 类型检查
+npm run check
+
+# 构建生产版本
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 项目结构
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  extends: [
-    // other configs...
-    // Enable lint rules for React
-    reactX.configs['recommended-typescript'],
-    // Enable lint rules for React DOM
-    reactDom.configs.recommended,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
 ```
+src/
+├── components/
+│   └── Layout/           # 布局组件（导航、页脚、门店选择器、预览标识）
+│   └── Home/             # 首页组件（Hero轮播、促销卡片、门店信息、快捷入口）
+├── pages/                # 页面（首页、车型中心、试驾、金融、售后、我的预约）
+├── store/                # Zustand 状态管理
+├── data/                 # Mock 数据（门店、车型、促销、金融、售后）
+├── utils/                # 工具函数（日期过滤、格式化）
+├── types/                # TypeScript 类型定义
+├── App.tsx               # 应用入口
+└── main.tsx              # 挂载点
+```
+
+## 页面路由
+
+| 路由 | 说明 |
+|------|------|
+| `/` | 首页（按当前门店展示本地内容） |
+| `/models` | 车型中心（统一车型库） |
+| `/test-drive` | 试驾预约（关联当前门店） |
+| `/finance` | 金融方案（含月供计算器） |
+| `/service` | 售后服务（售后预约） |
+| `/bookings` | 我的预约（历史记录） |
+
+## 预览模式
+
+访问 `http://localhost:5173/?preview=1` 进入总部预览模式，可在不影响用户真实选择的情况下，预览任意门店页面效果。
